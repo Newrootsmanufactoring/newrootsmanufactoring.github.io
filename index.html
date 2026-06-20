@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Roots Manufacturing — Owen Sound, Ontario</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap');
+  :root { --dark:#0f1a0f; --forest:#1a2e1a; --moss:#3d5c2e; --stone:#7a7060; --fog:#c8c4b8; --light:#f8f5ed; --gold:#c8a84b; --bark:#5c3d1e; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:var(--dark); color:var(--fog); overflow-x:hidden; }
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(15,26,15,0.97); border-bottom:1px solid rgba(200,168,75,0.15); display:flex; align-items:center; justify-content:space-between; padding:0 2rem; height:60px; }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--gold); text-decoration:none; letter-spacing:0.05em; }
+  .nav-links { display:flex; gap:1.2rem; list-style:none; }
+  .nav-links a { color:var(--fog); text-decoration:none; font-size:0.78rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-mobile-btn { display:none; background:none; border:none; color:var(--fog); font-size:1.5rem; cursor:pointer; }
+  .mobile-menu { display:none; position:fixed; inset:0; top:60px; z-index:99; background:rgba(15,26,15,0.98); padding:2rem; flex-direction:column; gap:1.5rem; }
+  .mobile-menu.open { display:flex; }
+  .mobile-menu a { color:var(--fog); text-decoration:none; font-size:1.1rem; border-bottom:1px solid rgba(200,168,75,0.1); padding-bottom:1rem; }
+  #home { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:6rem 2rem 4rem; background:linear-gradient(160deg,#080f08 0%,#0f1a0f 40%,#1a2e1a 100%); position:relative; }
+  .hero-glow { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 40%,rgba(200,168,75,0.07) 0%,transparent 65%); }
+  .hero-badge { position:relative; z-index:1; display:inline-flex; align-items:center; gap:0.5rem; background:rgba(200,168,75,0.1); border:1px solid rgba(200,168,75,0.25); padding:0.4rem 1.2rem; border-radius:2px; margin-bottom:2rem; font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; }
+  .hero-title { position:relative; z-index:1; font-family:'Playfair Display',serif; font-size:clamp(2.5rem,7vw,5rem); color:var(--light); line-height:1.1; margin-bottom:1rem; }
+  .hero-title span { color:var(--gold); font-style:italic; }
+  .hero-sub { position:relative; z-index:1; font-size:1.1rem; color:var(--fog); max-width:640px; line-height:1.85; margin-bottom:2.5rem; }
+  .hero-cta { position:relative; z-index:1; display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+  .btn { padding:0.85rem 2.2rem; border-radius:2px; font-size:0.85rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; border:none; text-decoration:none; transition:all 0.2s; font-family:'Inter',sans-serif; display:inline-block; }
+  .btn-gold { background:var(--gold); color:var(--dark); }
+  .btn-gold:hover { background:#d4b45a; transform:translateY(-1px); }
+  .btn-outline { background:transparent; color:var(--fog); border:1px solid rgba(200,200,180,0.25); }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+  .section { padding:5rem 2rem; max-width:950px; margin:0 auto; }
+  .section-label { font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--gold); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.8rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.6rem); color:var(--light); margin-bottom:1rem; line-height:1.2; }
+  .divider { width:40px; height:2px; background:var(--gold); margin-bottom:2rem; }
+  .body-text { color:var(--fog); line-height:1.9; font-size:1rem; margin-bottom:1.2rem; }
+  /* PHILOSOPHY */
+  #philosophy { background:rgba(200,168,75,0.04); border-top:1px solid rgba(200,168,75,0.08); border-bottom:1px solid rgba(200,168,75,0.08); }
+  .philosophy-quote { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(1.3rem,3vw,1.8rem); color:var(--light); line-height:1.65; text-align:center; max-width:800px; margin:0 auto 2rem; padding:0 1rem; }
+  .philosophy-quote strong { color:var(--gold); font-style:normal; }
+  .philosophy-sub { text-align:center; font-size:0.9rem; color:var(--stone); max-width:600px; margin:0 auto; line-height:1.8; }
+  /* MISSION */
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin:2rem 0; }
+  .card { background:rgba(255,255,255,0.03); border:1px solid rgba(200,168,75,0.1); border-radius:2px; padding:1.8rem; transition:border-color 0.2s; }
+  .card:hover { border-color:rgba(200,168,75,0.3); }
+  .card-icon { font-size:1.8rem; margin-bottom:1rem; }
+  .card-title { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--light); margin-bottom:0.6rem; }
+  .card-text { font-size:0.88rem; color:var(--stone); line-height:1.75; }
+  /* STATS */
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin:3rem 0; border-top:1px solid rgba(200,168,75,0.1); border-bottom:1px solid rgba(200,168,75,0.1); padding:2.5rem 0; }
+  .stat { text-align:center; }
+  .stat-number { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); display:block; margin-bottom:0.3rem; line-height:1.2; }
+  .stat-label { font-size:0.78rem; color:var(--stone); letter-spacing:0.08em; text-transform:uppercase; }
+  /* BIO */
+  #bio { background:rgba(255,255,255,0.01); border-top:1px solid rgba(200,168,75,0.08); border-bottom:1px solid rgba(200,168,75,0.08); }
+  .bio-quote { font-family:'Playfair Display',serif; font-style:italic; font-size:1.25rem; color:var(--light); line-height:1.65; border-left:3px solid var(--gold); padding-left:1.5rem; margin-bottom:2.5rem; }
+  .trail-link-box { background:rgba(61,92,46,0.12); border:1px solid rgba(61,92,46,0.3); border-radius:2px; padding:1.8rem; text-align:center; margin:2rem 0; }
+  .trail-link-box p { color:var(--fog); font-size:0.92rem; margin-bottom:1.2rem; line-height:1.75; }
+  /* FUNDING */
+  .goal-box { background:rgba(200,168,75,0.06); border:2px solid rgba(200,168,75,0.25); border-radius:2px; padding:2.5rem; margin:2rem 0; text-align:center; }
+  .goal-amount { font-family:'Playfair Display',serif; font-size:3.5rem; color:var(--gold); display:block; margin-bottom:0.2rem; }
+  .goal-label { font-size:0.82rem; color:var(--stone); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:1rem; display:block; }
+  .goal-desc { font-size:0.92rem; color:var(--fog); line-height:1.8; max-width:600px; margin:0 auto; }
+  .fund-list { list-style:none; display:flex; flex-direction:column; gap:1rem; margin:1.5rem 0; }
+  .fund-list li { display:flex; gap:1rem; align-items:flex-start; background:rgba(255,255,255,0.03); border:1px solid rgba(200,168,75,0.08); border-radius:2px; padding:1.3rem 1.5rem; }
+  .fund-arrow { color:var(--gold); flex-shrink:0; margin-top:2px; font-weight:bold; font-size:1rem; }
+  .fund-item-title { font-weight:600; color:var(--light); font-size:0.95rem; margin-bottom:0.3rem; }
+  .fund-item-desc { font-size:0.85rem; color:var(--stone); line-height:1.65; }
+  .fund-item-amount { font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--gold); margin-top:0.4rem; }
+  /* MONTHLY */
+  #monthly { background:linear-gradient(135deg,#0a150a 0%,#1a1208 100%); border-top:1px solid rgba(200,168,75,0.1); }
+  .monthly-inner { max-width:800px; margin:0 auto; }
+  .monthly-tiers { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.2rem; margin:2rem 0; }
+  .tier { background:rgba(255,255,255,0.03); border:1px solid rgba(200,168,75,0.1); border-radius:2px; padding:1.5rem; text-align:center; transition:border-color 0.2s; }
+  .tier:hover { border-color:rgba(200,168,75,0.35); }
+  .tier-amount { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); display:block; margin-bottom:0.3rem; }
+  .tier-label { font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--stone); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.8rem; display:block; }
+  .tier-desc { font-size:0.82rem; color:var(--stone); line-height:1.6; }
+  .monthly-note { background:rgba(200,168,75,0.06); border:1px solid rgba(200,168,75,0.15); border-radius:2px; padding:1.5rem; margin-top:1.5rem; }
+  .monthly-note p { font-size:0.88rem; color:var(--fog); line-height:1.75; }
+  /* UPDATES */
+  #updates { background:#0a150a; }
+  .update-card { background:rgba(255,255,255,0.03); border:1px solid rgba(200,168,75,0.1); border-radius:2px; padding:1.5rem; margin-bottom:1.2rem; }
+  .update-date { font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.5rem; }
+  .update-title { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--light); margin-bottom:0.6rem; }
+  .update-text { font-size:0.88rem; color:var(--stone); line-height:1.7; }
+  /* DONATE */
+  #donate { background:linear-gradient(135deg,#0f1a0f 0%,#1a1208 100%); border-top:1px solid rgba(200,168,75,0.12); }
+  .donate-inner { max-width:700px; margin:0 auto; text-align:center; }
+  .donate-inner p { color:var(--fog); line-height:1.9; margin-bottom:2rem; font-size:1rem; }
+  .etransfer-box { background:rgba(200,168,75,0.07); border:1px solid rgba(200,168,75,0.25); border-radius:2px; padding:2.5rem; margin-bottom:1.5rem; }
+  .etransfer-label { font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--gold); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:1rem; display:block; }
+  .etransfer-email { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--light); margin-bottom:1.5rem; display:block; }
+  .etransfer-steps { text-align:left; list-style:none; display:flex; flex-direction:column; gap:0.6rem; }
+  .etransfer-steps li { font-size:0.88rem; color:var(--fog); display:flex; gap:0.8rem; }
+  .etransfer-steps li::before { content:'->'; color:var(--gold); flex-shrink:0; }
+  /* MESSAGES */
+  #messages { background:#060d06; }
+  .msg-box { background:rgba(255,255,255,0.03); border:1px solid rgba(200,168,75,0.1); border-radius:2px; overflow:hidden; margin-top:2rem; }
+  .msg-list { min-height:250px; max-height:380px; overflow-y:auto; padding:1.5rem; display:flex; flex-direction:column; gap:1rem; }
+  .msg-item { display:flex; gap:1rem; }
+  .msg-avatar { width:36px; height:36px; border-radius:50%; background:var(--moss); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.85rem; font-weight:600; color:var(--light); }
+  .msg-name { font-size:0.8rem; font-weight:600; color:var(--gold); margin-bottom:0.2rem; }
+  .msg-text { font-size:0.9rem; color:var(--fog); line-height:1.5; }
+  .msg-time { font-size:0.7rem; color:var(--stone); margin-top:0.2rem; font-family:'Space Mono',monospace; }
+  .msg-input { border-top:1px solid rgba(200,168,75,0.1); padding:1rem 1.5rem; display:flex; gap:0.8rem; align-items:center; flex-wrap:wrap; }
+  .msg-input input { flex:1; background:rgba(255,255,255,0.05); border:1px solid rgba(200,168,75,0.15); border-radius:2px; padding:0.7rem 1rem; color:var(--light); font-size:0.9rem; font-family:'Inter',sans-serif; outline:none; min-width:120px; }
+  .msg-input input:focus { border-color:rgba(200,168,75,0.4); }
+  .msg-input input::placeholder { color:var(--stone); }
+  footer { background:#040a04; border-top:1px solid rgba(200,168,75,0.08); padding:2.5rem 2rem; text-align:center; }
+  .footer-name { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--gold); margin-bottom:0.3rem; }
+  .footer-sub { font-size:0.78rem; color:var(--stone); letter-spacing:0.08em; margin-bottom:1rem; }
+  .footer-links { display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; margin-bottom:1rem; }
+  .footer-links a { color:var(--stone); text-decoration:none; font-size:0.78rem; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold); }
+  .footer-copy { font-size:0.72rem; color:rgba(122,112,96,0.4); }
+  @media(max-width:768px) { .nav-links { display:none; } .nav-mobile-btn { display:block; } .cards { grid-template-columns:1fr; } .stats { grid-template-columns:1fr; gap:1rem; } .section { padding:3rem 1.2rem; } .donate-inner { padding:3rem 1.2rem; } .monthly-inner { padding:0; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">New Roots Manufacturing</a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Our Why</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#bio">About Glen</a></li>
+    <li><a href="#funding">Funding</a></li>
+    <li><a href="#monthly">Monthly</a></li>
+    <li><a href="#updates">Updates</a></li>
+    <li><a href="#donate">Support</a></li>
+    <li><a href="#messages">Messages</a></li>
+  </ul>
+  <button class="nav-mobile-btn" onclick="document.getElementById('mob').classList.toggle('open')">&#9776;</button>
+</nav>
+
+<div class="mobile-menu" id="mob">
+  <a href="#philosophy" onclick="document.getElementById('mob').classList.remove('open')">Our Why</a>
+  <a href="#mission" onclick="document.getElementById('mob').classList.remove('open')">Mission</a>
+  <a href="#bio" onclick="document.getElementById('mob').classList.remove('open')">About Glen</a>
+  <a href="#funding" onclick="document.getElementById('mob').classList.remove('open')">Funding</a>
+  <a href="#monthly" onclick="document.getElementById('mob').classList.remove('open')">Monthly Support</a>
+  <a href="#updates" onclick="document.getElementById('mob').classList.remove('open')">Updates</a>
+  <a href="#donate" onclick="document.getElementById('mob').classList.remove('open')">Support</a>
+  <a href="#messages" onclick="document.getElementById('mob').classList.remove('open')">Messages</a>
+</div>
+
+<div id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">Owen Sound, Ontario &middot; Community Manufacturing</div>
+  <h1 class="hero-title">New Roots<br><span>Manufacturing</span></h1>
+  <p class="hero-sub">A community-based 3D printing and manufacturing business that does not just create products. It creates people who can feed themselves and their families for the rest of their lives.</p>
+  <div class="hero-cta">
+    <a href="#donate" class="btn btn-gold">Support This Mission</a>
+    <a href="#philosophy" class="btn btn-outline">Our Why</a>
+  </div>
+</div>
+
+<div id="philosophy">
+  <div class="section">
+    <div class="philosophy-quote">
+      Give a person a fish and you feed them for a day.<br>
+      <strong>Teach a person a trade and you feed them for life.</strong>
+    </div>
+    <p class="philosophy-sub">That is the entire foundation of New Roots Manufacturing. Not charity. Not handouts. A real skill, real equipment, real products, and a real path to independence for people who have been told there is no path left for them.</p>
+  </div>
+</div>
+
+<div id="mission">
+  <div class="section">
+    <div class="section-label">The Mission</div>
+    <h2 class="section-title">Manufacturing with a Purpose</h2>
+    <div class="divider"></div>
+    <p class="body-text">New Roots Manufacturing is a 3D printing and manufacturing company based in Owen Sound, Ontario. We are built from the ground up to do two things at once — produce quality custom products and train people who have been left behind by the traditional workforce.</p>
+    <p class="body-text">People facing barriers because of age, gender, limited availability, physical limitations, or circumstance. People who want to work, who want to contribute, who want to be independent — but who have never been given a fair shot at learning a modern trade that could change their life.</p>
+    <p class="body-text">We give them that shot. And then we give them what comes after — real income, real skills, and the dignity that comes from building something with your own hands.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-number">10 +</span><span class="stat-label">Trainees in Year One</span></div>
+      <div class="stat"><span class="stat-number">3D</span><span class="stat-label">Printing Technology</span></div>
+      <div class="stat"><span class="stat-number">100%</span><span class="stat-label">Community Funded</span></div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="card-icon">&#127981;</div><div class="card-title">The Shop Model</div><div class="card-text">Trainees are assigned to equipment inside our shop and learn by doing. Once trained they stay to train the next person or take equipment to work independently on shared profits. The shop grows itself. Knowledge passes forward and nobody is left behind.</div></div>
+      <div class="card"><div class="card-icon">&#128101;</div><div class="card-title">Who We Train</div><div class="card-text">People who face real barriers — older workers pushed out of trades, women entering manufacturing for the first time, people with limited availability due to family or health. Anyone the system has written off. We write them back in.</div></div>
+      <div class="card"><div class="card-icon">&#128187;</div><div class="card-title">Knowledge and Technology</div><div class="card-text">Every trainee learns not just how to operate a printer but how to design products, manage a machine, troubleshoot problems, and serve a customer. We bring in people with technical knowledge to teach these skills properly so trainees leave with real capability.</div></div>
+      <div class="card"><div class="card-icon">&#127807;</div><div class="card-title">The Bigger Vision</div><div class="card-text">A fully operational community manufacturing hub in Owen Sound that sustains itself through product sales, custom orders, and shared profits. A model that can be replicated in communities across Northern Ontario and beyond.</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="bio">
+  <div class="section">
+    <div class="section-label">About Glen Petchey — Founder</div>
+    <h2 class="section-title">Built by Someone Who Lived It</h2>
+    <div class="divider"></div>
+    <div class="bio-quote">"I spent decades in construction. Hard work, long hours, giving everything I had to employers who gave nothing back. No employment insurance. No job guarantees. No pension. No safety net. I am not building New Roots out of theory. I am building it out of experience. Because I know exactly what it feels like to be skilled, hardworking, and still have nothing to show for it — and I refuse to let that be someone else's story."</div>
+    <p class="body-text">Glen Petchey is a lifetime construction and trades worker from Owen Sound, Ontario. He knows the trades. He knows hard work. And he knows what it means to be a skilled person in a system that does not protect skilled people.</p>
+    <p class="body-text">When Glen discovered 3D printing technology he saw more than a machine. He saw a trade that could be taught in weeks instead of years. A manufacturing skill that did not require a union card or a construction crew. Something that could be learned in a shop, practiced every day, and turned into a real independent income by almost anyone willing to put in the effort.</p>
+    <p class="body-text">More than that he saw a way to teach it forward. To bring in people who know technology — designers, engineers, software people — and pair them with people who need skills. To build a shop where knowledge flows in every direction and nobody holds onto it. Where the whole point is to make yourself replaceable by the person you trained.</p>
+    <p class="body-text">That is the heart of New Roots Manufacturing. A trade passed forward. A life changed. Multiplied across everyone who walks through the door.</p>
+    <p class="body-text">Glen is also the photographer and artist behind Trail Lens, a nature photography and hiking journal built around his daily walks on the Bruce Trail. Every morning the trail gives him his inspiration — the limestone escarpment, the hidden caves, the Georgian Bay light through cedar. That becomes encaustic wax and oil paintings and photography prints available through Trail Lens. Supporting Trail Lens supports this mission.</p>
+    <div class="trail-link-box">
+      <p>Visit Trail Lens to see Glen's Bruce Trail photography and original encaustic wax paintings. Every purchase there supports the New Roots Manufacturing mission directly.</p>
+      <a href="https://newrootsmanufactoring.github.io/Trail-Lens/" target="_blank" class="btn btn-outline">Visit Trail Lens &mdash; Photography and Art</a>
+    </div>
+  </div>
+</div>
+
+<div id="funding">
+  <div class="section">
+    <div class="section-label">Where Your Support Goes</div>
+    <h2 class="section-title">What It Takes to Open Our Doors</h2>
+    <div class="divider"></div>
+    <p class="body-text">Starting a real manufacturing training business is not cheap. We are being honest about that. The goal below covers everything needed to open, operate for a full year, train our first cohort of people, and build the foundation for a business that sustains itself going forward.</p>
+    <div class="goal-box">
+      <span class="goal-amount">$100,000</span>
+      <span class="goal-label">Year One Community Funding Goal</span>
+      <p class="goal-desc">This covers full setup, equipment, trained knowledge partners, laptops and software, workspace, and twelve months of operations. Enough to open properly, train real people, and prove the model works. Not a minimum — a real number for a real business.</p>
+    </div>
+    <ul class="fund-list">
+      <li><span class="fund-arrow">-&gt;</span><div><div class="fund-item-title">Professional 3D Printing Equipment</div><div class="fund-item-desc">Multiple industrial-grade 3D printers capable of running production volumes. Enough machines for training and order fulfillment running simultaneously. Filament stock, spare parts, and maintenance tools for a full year of operation.</div><div class="fund-item-amount">$30,000</div></div></li>
+      <li><span class="fund-arrow">-&gt;</span><div><div class="fund-item-title">Laptops and Design Software</div><div class="fund-item-desc">Every trainee needs access to a computer and the software that runs the machines and design programs. CAD software, slicing programs, and the technical tools that turn an idea into a printed product. This is what makes the trade real and transferable.</div><div class="fund-item-amount">$15,000</div></div></li>
+      <li><span class="fund-arrow">-&gt;</span><div><div class="fund-item-title">Knowledge Partners and Instructors</div><div class="fund-item-desc">Bringing in people with real technical knowledge — designers, engineers, software specialists — to teach properly. Not volunteers with good intentions. People who know the trade and can pass it on completely. This is what separates real training from a YouTube tutorial.</div><div class="fund-item-amount">$20,000</div></div></li>
+      <li><span class="fund-arrow">-&gt;</span><div><div class="fund-item-title">Shop Space and Property Setup</div><div class="fund-item-desc">Securing and preparing a dedicated workspace in the Owen Sound area. Rent, leasehold improvements, ventilation systems, safety equipment, workstations, and everything needed to make a shop that people can actually learn and work in safely.</div><div class="fund-item-amount">$20,000</div></div></li>
+      <li><span class="fund-arrow">-&gt;</span><div><div class="fund-item-title">Year One Operating Capital</div><div class="fund-item-desc">Twelve months of operating costs while the business builds its customer base. Utilities, materials, shipping, insurance, and the day-to-day costs of running a real shop. Enough runway to prove the model and reach sustainability without cutting corners on training.</div><div class="fund-item-amount">$15,000</div></div></li>
+    </ul>
+    <p class="body-text" style="margin-top:1.5rem;">Every dollar goes directly into opening and operating New Roots Manufacturing. No corporate overhead. No marketing budgets. No executive salaries. This is a grassroots community business and every dollar is treated that way.</p>
+  </div>
+</div>
+
+<div id="monthly">
+  <div class="section">
+    <div class="monthly-inner">
+      <div class="section-label">Monthly Support</div>
+      <h2 class="section-title">Become a Monthly Supporter</h2>
+      <div class="divider"></div>
+      <p class="body-text">A one-time donation helps. A monthly donation builds something. Monthly supporters are the foundation that lets New Roots plan ahead, train consistently, and keep the doors open through the hard early months of a new business. In return you get updates, videos, and a front row seat to watching something real get built from nothing.</p>
+      <div class="monthly-tiers">
+        <div class="tier"><span class="tier-amount">$10</span><span class="tier-label">Per Month</span><p class="tier-desc">The Coffee Tier. Keeps the machines running. Every month you get a progress update from Glen.</p></div>
+        <div class="tier"><span class="tier-amount">$25</span><span class="tier-label">Per Month</span><p class="tier-desc">The Filament Tier. Covers materials for training. Monthly update plus a behind the scenes video.</p></div>
+        <div class="tier"><span class="tier-amount">$50</span><span class="tier-label">Per Month</span><p class="tier-desc">The Trainer Tier. Helps pay a knowledge partner. Monthly update, video, and your name on our supporters wall.</p></div>
+        <div class="tier"><span class="tier-amount">$100</span><span class="tier-label">Per Month</span><p class="tier-desc">The Founder Tier. You are helping build this. Monthly update, video, supporters wall, and a personal thank you from Glen.</p></div>
+      </div>
+      <div class="monthly-note">
+        <p>To become a monthly supporter send your first e-Transfer to glenpetchey@gmail.com with the note <strong style="color:var(--gold);">NRM Monthly $[amount]</strong> and Glen will add you to the update list personally. You will receive progress updates, shop videos, and news from inside New Roots Manufacturing every month.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="updates">
+  <div class="section">
+    <div class="section-label">Progress Updates</div>
+    <h2 class="section-title">Where We Are Right Now</h2>
+    <div class="divider"></div>
+    <p class="body-text">This is where Glen posts real updates on the progress of New Roots Manufacturing. No spin. No marketing. Just honest reporting on what is happening, what is working, and what comes next.</p>
+    <div class="update-card">
+      <div class="update-date">June 2026 &mdash; Launch Update</div>
+      <div class="update-title">New Roots Manufacturing is Now Live</div>
+      <div class="update-text">The website is up and we are officially telling our story to the world. Glen has been operating a Flashforge Adventurer 5X 3D printer and developing products including geodesic dome connectors, trail equipment, and custom manufactured parts. The community funding campaign is open. We are looking for our first monthly supporters and our first knowledge partners. If you know someone with 3D design or engineering experience who believes in this mission please share this page with them. Every share gets us closer to opening day.</div>
+    </div>
+    <div class="update-card">
+      <div class="update-date">Coming Soon</div>
+      <div class="update-title">First Shop Video</div>
+      <div class="update-text">Glen will be posting the first behind the scenes video showing the current equipment, the products in development, and what the New Roots shop will look like when it is fully operational. Subscribe to updates by becoming a monthly supporter or following Trail Lens on Facebook.</div>
+    </div>
+  </div>
+</div>
+
+<div id="donate">
+  <div class="section">
+    <div class="donate-inner">
+      <div class="section-label" style="text-align:center;">Support New Roots</div>
+      <h2 class="section-title" style="text-align:center;">Help Us Open Our Doors</h2>
+      <div class="divider" style="margin:0 auto 2rem;"></div>
+      <p>New Roots Manufacturing is community funded. If you believe in what we are building — real skills, real trades, real independence for people who need it in Owen Sound — please support the mission. Every dollar goes directly into training people and building the shop.</p>
+      <div class="etransfer-box">
+        <span class="etransfer-label">Interac e-Transfer &mdash; Canada</span>
+        <span class="etransfer-email">glenpetchey@gmail.com</span>
+        <ul class="etransfer-steps">
+          <li>Open your bank app and go to Interac e-Transfer</li>
+          <li>Send to glenpetchey@gmail.com</li>
+          <li>Add a note that says New Roots so Glen knows what it is for</li>
+          <li>For monthly support add NRM Monthly and your amount</li>
+          <li>Any amount helps. Thank you for believing in this.</li>
+        </ul>
+      </div>
+      <p style="font-size:0.82rem; color:var(--stone);">Works with all major Canadian banks including RBC, TD, BMO, Scotia, CIBC, and Credit Unions. No fees. Goes directly to Glen.</p>
+    </div>
+  </div>
+</div>
+
+<div id="messages">
+  <div class="section">
+    <div class="section-label">Community</div>
+    <h2 class="section-title">Send Glen a Message</h2>
+    <div class="divider"></div>
+    <p class="body-text">If New Roots Manufacturing means something to you — reach out directly. Glen reads every message personally and will write back.</p>
+    <div style="text-align:center; margin-top:2rem;">
+      <p style="color:var(--fog); font-size:0.95rem; line-height:1.9; margin-bottom:2rem;">Click the button below to send Glen an email directly. Tell him what this mission means to you, ask a question, or just say hello. Every message matters.</p>
+      <a href="mailto:glenpetchey@gmail.com?subject=Message of Support — New Roots Manufacturing" class="btn btn-gold" style="font-size:1rem; padding:1rem 2.5rem;">Email Glen Directly</a>
+      <p style="margin-top:1.5rem; font-size:0.82rem; color:var(--stone);">Opens your email app &mdash; glenpetchey@gmail.com</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-name">New Roots Manufacturing</div>
+  <div class="footer-sub">Owen Sound, Ontario &middot; Community 3D Printing and Training</div>
+  <div class="footer-links">
+    <a href="#philosophy">Our Why</a>
+    <a href="#mission">Mission</a>
+    <a href="#bio">About Glen</a>
+    <a href="#funding">Funding</a>
+    <a href="#monthly">Monthly</a>
+    <a href="#updates">Updates</a>
+    <a href="#donate">Support</a>
+    <a href="#messages">Messages</a>
+    <a href="https://newrootsmanufactoring.github.io/Trail-Lens/" target="_blank">Trail Lens</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 Glen Petchey &middot; New Roots Manufacturing &middot; Owen Sound, Ontario &middot; glenpetchey@gmail.com</div>
+</footer>
+
+<script>
+function sendMsg() {
+  var name = document.getElementById('msgName').value.trim() || 'Supporter';
+  var text = document.getElementById('msgText').value.trim();
+  if (!text) return;
+  var list = document.getElementById('msgList');
+  var now = new Date().toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
+  var init = name.charAt(0).toUpperCase();
+  var cols = ['#3d5c2e','#2a4a5e','#5c3d1e','#4a3d5c','#3d4a2e'];
+  var col = cols[name.length % cols.length];
+  var div = document.createElement('div');
+  div.className = 'msg-item';
+  div.innerHTML = '<div class="msg-avatar" style="background:'+col+'">'+init+'</div><div><div class="msg-name">'+name+'</div><div class="msg-text">'+text+'</div><div class="msg-time">'+now+'</div></div>';
+  list.appendChild(div);
+  document.getElementById('msgText').value = '';
+  list.scrollTop = list.scrollHeight;
+}
+</script>
+</body>
+</html>
